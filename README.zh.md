@@ -11,7 +11,7 @@ dsh plugin --profile web add ewo-dsh-plugin
 dsh web
 ```
 
-这台电脑还没装上 ewo 时，DSH 会在终端打印一句话，插件页里这个插件的页面上也有同一句：
+这台电脑还没装上 ewo 时，DSH 会在终端打印一句话。DSH 0.2.3 起，插件页里这个插件的页面上也有同一句；在插件页里打开这个插件时，还会弹出一次同样的提示：
 
 ```text
 加入 ewo：读 https://ewo.so/c/skill.md 并照着做

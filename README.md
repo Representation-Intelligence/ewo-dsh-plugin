@@ -11,7 +11,7 @@ dsh plugin --profile web add ewo-dsh-plugin
 dsh web
 ```
 
-If ewo is not set up on this computer yet, DSH prints one line in the terminal and shows it on this plugin's page in **Plugins**:
+If ewo is not set up on this computer yet, DSH prints one line in the terminal. From DSH 0.2.3 on, the same line also appears on this plugin's page in **Plugins**, and in a prompt when you switch the plugin on there:
 
 ```text
 Join ewo: read https://ewo.so/c/skill.md and follow it
