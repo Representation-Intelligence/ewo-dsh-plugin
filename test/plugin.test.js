@@ -12,8 +12,8 @@ function fakeContext({ withPage = true } = {}) {
   const warnings = []
   const registrations = []
   const disposers = []
+  const print = (line) => { warnings.push(line) }
   const ctx = {
-    logger: { warn: (...args) => { warnings.push(args.join(' ')) } },
     inject(deps, callback) {
       assert.deepEqual(deps, ['connectorAccounts'])
       if (!withPage) return
@@ -23,12 +23,12 @@ function fakeContext({ withPage = true } = {}) {
       })
     },
   }
-  return { ctx, warnings, registrations, disposers }
+  return { ctx, print, warnings, registrations, disposers }
 }
 
 test('missing ewo: prints the ewo.so line and shows it on the Plugins page', () => {
-  const { ctx, warnings, registrations } = fakeContext()
-  apply(ctx, undefined, () => MISSING)
+  const { ctx, print, warnings, registrations } = fakeContext()
+  apply(ctx, undefined, () => MISSING, print)
   assert.equal(warnings.length, 2)
   assert.ok(warnings[0].includes(LINE.en))
   assert.ok(warnings[1].includes(LINE.zh))
@@ -42,16 +42,16 @@ test('missing ewo: prints the ewo.so line and shows it on the Plugins page', () 
 })
 
 test('ewo set up: says nothing and shows it set up', () => {
-  const { ctx, warnings, registrations } = fakeContext()
-  apply(ctx, undefined, () => READY)
+  const { ctx, print, warnings, registrations } = fakeContext()
+  apply(ctx, undefined, () => READY, print)
   assert.deepEqual(warnings, [])
   const [r] = registrations
   assert.equal(r.present(r.source.snapshot()).phase, 'connected')
 })
 
 test('without the Plugins page registry, the log line is all and nothing throws', () => {
-  const { ctx, warnings, registrations } = fakeContext({ withPage: false })
-  apply(ctx, undefined, () => MISSING)
+  const { ctx, print, warnings, registrations } = fakeContext({ withPage: false })
+  apply(ctx, undefined, () => MISSING, print)
   assert.equal(warnings.length, 2)
   assert.equal(registrations.length, 0)
 })

@@ -54,16 +54,21 @@ export class InstallStateSource {
   }
 }
 
+/** Write to stderr: the web profile mounts no console log exporter, and stdout carries the protocol in acp and sdk. */
+function printToTerminal(line) {
+  process.stderr.write(`${line}\n`)
+}
+
 /**
  * @param {import('@deepseek-ai/cordis').Context} ctx - The Host context.
  * @param {unknown} _config - No configuration.
  * @param {() => import('./src/detect.js').InstallState} [check] - Replaced in tests.
+ * @param {(line: string) => void} [print] - Replaced in tests.
  */
-export function apply(ctx, _config, check = () => inspect()) {
+export function apply(ctx, _config, check = () => inspect(), print = printToTerminal) {
   const source = new InstallStateSource(check)
   if (!source.state.ready) {
-    const warn = typeof ctx.logger?.warn === 'function' ? ctx.logger.warn.bind(ctx.logger) : console.warn
-    for (const line of startupLines()) warn(line)
+    for (const line of startupLines()) print(line)
   }
   // Compositions without the Plugins page, such as headless, have no `connectorAccounts`; the log line is enough there.
   ctx.inject(['connectorAccounts'], (scope) => {
