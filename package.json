@@ -1,7 +1,7 @@
 {
   "name": "ewo-dsh-plugin",
   "version": "0.1.0",
-  "description": "ewo for DeepSeek Harness: checks whether ewo is set up on this computer and, if not, gives you one line to send to your Agent",
+  "description": "EWO for DeepSeek Harness: checks whether EWO is set up on this computer and, if not, gives you one line to send to your Agent",
   "icon": "./icon.svg",
   "type": "module",
   "main": "index.js",
@@ -9,6 +9,8 @@
     ".": "./index.js",
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./icon.svg": "./icon.svg",
     "./package.json": "./package.json"
   },
   "files": [
@@ -35,7 +37,7 @@
   },
   "license": "MIT",
   "engines": {
-    "dsh": ">=0.2.0 <0.3.0",
+    "dsh": ">=0.2.0-0 <1.0.0-0",
     "node": ">=20"
   },
   "dsh": {
